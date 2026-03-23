@@ -1,0 +1,29 @@
+package exp_9URK23ME6001;
+
+import java.io.*;
+
+public class File_handling {
+    public static void main(String[] args) {
+        // Use try-with-resources to automatically close writers and readers
+        try (FileWriter writer = new FileWriter("student.txt")) {
+            // Writing data to file
+            writer.write("Name: Caleb Renji\n");
+            writer.write("Department: Mechanical Engineering\n");
+            writer.write("University: Karunya Institute of Technology and Sciences\n");
+            System.out.println("Data written to file successfully.\n");
+        } catch (IOException e) {
+            System.out.println("An error occurred while writing: " + e.getMessage());
+        }
+
+        try (BufferedReader br = new BufferedReader(new FileReader("student.txt"))) {
+            // Reading data from file
+            String line;
+            System.out.println("Reading data from file:");
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("An error occurred while reading: " + e.getMessage());
+        }
+    }
+}
